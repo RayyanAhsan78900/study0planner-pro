@@ -1,0 +1,12 @@
+{
+  "builds": [
+    { "src": "api/index.py", "use": "@vercel/python" },
+    { "src": "index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/health", "dest": "api/index.py" },
+    { "src": "/predict/(.*)", "dest": "api/index.py" },
+    { "src": "/train", "dest": "api/index.py" },
+    { "src": "/(.*)", "dest": "index.html" }
+  ]
+}
